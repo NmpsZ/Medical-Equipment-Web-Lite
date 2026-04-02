@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Mail, Lock, Eye, EyeOff, AlertCircle } from 'lucide-react';
 import { useAuthStore } from '../../stores/authStore';
-import Logo from '../../assets/logo.png';
+import Logo from '../../assets/profile_linechatbot.jpg';
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -61,7 +61,7 @@ export default function LoginPage() {
             <img
               src={Logo}
               alt="Medical Equipment Logo"
-              className="w-52 h-52 object-contain animate-login-logo"
+              className="w-52 h-52 object-cover rounded-full animate-login-logo"
             />
           </div>
           <h1 className="text-3xl font-bold text-gray-900 mb-2">
