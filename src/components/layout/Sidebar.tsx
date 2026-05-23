@@ -77,7 +77,7 @@ export default function Sidebar() {
 
   return (
     <aside
-      className={`relative min-h-[calc(100vh-4rem)] bg-white border-r border-gray-100 transition-all duration-300 ${isCollapsed ? 'w-20' : 'w-64'
+      className={`relative min-h-[calc(100vh-4rem)] bg-white border-r border-gray-100 transition-all duration-300 flex flex-col justify-between ${isCollapsed ? 'w-20' : 'w-64'
         }`}
     >
       {/* Background Pattern */}
@@ -100,30 +100,46 @@ export default function Sidebar() {
         )}
       </button>
 
-      {/* Section: เมนูหลัก */}
-      <div className={`px-4 py-4 ${isCollapsed ? 'opacity-0' : 'opacity-100'} transition-opacity`}>
-        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
-          เมนูหลัก
-        </p>
+      {/* Sidebar Content */}
+      <div className="flex-1">
+        {/* Section: เมนูหลัก */}
+        <div className={`px-4 py-4 ${isCollapsed ? 'opacity-0' : 'opacity-100'} transition-opacity`}>
+          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
+            เมนูหลัก
+          </p>
+        </div>
+
+        <nav className="px-3 space-y-1">
+          {menuItems.map((item, index) => renderNavItem(item, index, isCollapsed))}
+        </nav>
+
+        {/* Divider */}
+        {/* <div className={`mx-4 my-4 border-t border-gray-100 ${isCollapsed ? 'mx-2' : ''}`}></div> */}
+
+        {/* Section: ระบบ */}
+        {/* <div className={`px-4 pb-2 ${isCollapsed ? 'opacity-0' : 'opacity-100'} transition-opacity`}>
+          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
+            ระบบ
+          </p>
+        </div> */}
+
+        {/* <nav className="px-3 space-y-1">
+          {systemMenuItems.map((item, index) => renderNavItem(item, index + menuItems.length, isCollapsed))}
+        </nav> */}
       </div>
 
-      <nav className="px-3 space-y-1">
-        {menuItems.map((item, index) => renderNavItem(item, index, isCollapsed))}
-      </nav>
-
-      {/* Divider */}
-      {/* <div className={`mx-4 my-4 border-t border-gray-100 ${isCollapsed ? 'mx-2' : ''}`}></div> */}
-
-      {/* Section: ระบบ */}
-      {/* <div className={`px-4 pb-2 ${isCollapsed ? 'opacity-0' : 'opacity-100'} transition-opacity`}>
-        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
-          ระบบ
-        </p>
-      </div> */}
-
-      {/* <nav className="px-3 space-y-1">
-        {systemMenuItems.map((item, index) => renderNavItem(item, index + menuItems.length, isCollapsed))}
-      </nav> */}
+      {/* Copyright Footer */}
+      <div className={`p-4 border-t border-gray-50 flex items-center justify-center transition-all duration-300 ${isCollapsed ? 'h-12' : 'h-16'}`}>
+        {isCollapsed ? (
+          <span className="text-xs font-semibold text-gray-400 cursor-default" title="© med-e@ku">
+            ©
+          </span>
+        ) : (
+          <p className="text-xs text-gray-400 font-medium whitespace-nowrap animate-fade-in">
+            © {new Date().getFullYear()} med-e@ku
+          </p>
+        )}
+      </div>
 
     </aside>
   )
