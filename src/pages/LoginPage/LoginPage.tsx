@@ -160,6 +160,12 @@ export default function LoginPage() {
 
           </div>
         </div>
+
+        {/* Footer Copyright */}
+        <div className="mt-8 text-center text-xs text-gray-400">
+          <p>© {new Date().getFullYear()} med-e@ku. All rights reserved.</p>
+        </div>
+
       </div>
     </div>
   );

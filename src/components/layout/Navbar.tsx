@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
-  HiOutlineBell,
   HiOutlineUser,
   HiOutlineArrowRightOnRectangle,
   HiOutlineChevronDown
@@ -10,7 +9,6 @@ import { useAuthStore } from '../../stores/authStore'
 
 export default function Navbar() {
   const [isProfileOpen, setIsProfileOpen] = useState(false)
-  const [isNotificationOpen, setIsNotificationOpen] = useState(false)
   const { user, logout } = useAuthStore()
   const navigate = useNavigate()
 
@@ -44,41 +42,11 @@ export default function Navbar() {
 
         {/* Right Side */}
         <div className="flex items-center gap-3">
-          {/* Notification Button */}
-          <div className="relative">
-            <button
-              onClick={() => {
-                setIsNotificationOpen(!isNotificationOpen)
-                setIsProfileOpen(false)
-              }}
-              className="relative p-2.5 rounded-xl text-gray-500 hover:bg-gray-100 hover:text-gray-700 transition-all"
-            >
-              <HiOutlineBell className="w-5 h-5" />
-            </button>
-
-            {/* Notification Dropdown */}
-            {isNotificationOpen && (
-              <div className="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden animate-scale-in z-50">
-                <div className="px-4 py-3 bg-gradient-to-r from-gray-50 to-white border-b border-gray-100">
-                  <h3 className="font-semibold text-gray-900">การแจ้งเตือน</h3>
-                </div>
-                <div className="py-8 text-center">
-                  <HiOutlineBell className="w-8 h-8 text-gray-300 mx-auto mb-2" />
-                  <p className="text-sm text-gray-400">ไม่มีการแจ้งเตือนใหม่</p>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Divider */}
-          <div className="w-px h-8 bg-gray-200"></div>
-
           {/* User Profile */}
           <div className="relative">
             <button
               onClick={() => {
                 setIsProfileOpen(!isProfileOpen)
-                setIsNotificationOpen(false)
               }}
               className="flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-gray-100 transition-all group"
             >
